@@ -1,0 +1,128 @@
+IncidentID,Statement,Tier,Attribution,Hard
+1,"Post equipment checks at site is important to uncover latent issues",Administrative,Process-dominant,0
+1,"Lack of intervention culture allows unsafe practices to persist",Administrative,Process-dominant,0
+1,"Habituation to risky acts creates normalization",Unclassified,Process-dominant,0
+1,"Promote a learner mindset by clarifying reportability and feedback loops",Administrative,Process-dominant,0
+1,"Supervisory lapses lead to unsafe work practices",Administrative,Process-dominant,0
+2,"Unplanned work introduces high risk and must be strictly controlled",Administrative,Process-dominant,0
+2,"Environmental and biological hazards must be fully integrated into risk assessments",Administrative,Process-dominant,0
+2,"Hazard controls must consider panic and human behaviour",Unclassified,Process-dominant,0
+2,"Terrain risk significantly impacts emergency outcomes",Administrative,Process-dominant,0
+2,"Emergency preparedness must be task-specific and location-specific",Unclassified,Process-dominant,0
+3,"Laydown areas to be taken into consideration in risk analysis and lifting plans",Administrative,Process-dominant,0
+3,"Clarify responsibilities for marine operations within the 500m zone around installations",Engineering,Process-dominant,1
+3,"Ensure supervision on vessels",Administrative,Process-dominant,0
+3,"Emergency scenarios including Medevac from vessels to be included and tested",Unclassified,Process-dominant,0
+4,"Pending Investigation",Unclassified,Mixed,0
+5,"No details provided",Unclassified,People-dominant,0
+6,"Effective fall protection, unobstructed ladder access, and clean, non-slip climbing surfaces are essential to prevent falls from height",Engineering,People-dominant,1
+6,"Proper verification of FPD use and engineered protections like ladder cages are critical controls",Engineering,People-dominant,1
+7,"Strict adherence to approved lifting methods, and maintaining exclusion from the line of fire are essential to prevent dropped-object incidents",Administrative,Mixed,0
+8,"Critical safety devices must never be removed or bypassed without ensuring positive mechanical isolation, structured restart control, and thorough hazard assessment, particularly in hydrocarbon environments with adjacent operating units",Engineering,Process-dominant,1
+9,"Review and revise the N/D Swab Tools procedure by adding clear guidance on identifying abnormal conditions, including scenarios where the sinker bar comes out of the swab tubing",Administrative,Mixed,0
+9,"Conducting socialization and strengthening personnel understanding regarding line of fire hazards, including the obligation to stop work and verify equipment and environmental conditions if abnormal conditions occur",Administrative,Mixed,0
+9,"Developing a program to enhance SWA (Stop Work Authority) implementation, such as:",Administrative,Mixed,0
+9,"Issuing a directive from top management to emphasize the implementation and authorization of SWA for all personnel",Administrative,Mixed,0
+9,"Conducting massive SWA campaigns through all available media channels",Unclassified,Mixed,0
+9,"Providing recognition/awards from top management to personnel who exercise SWA against unsafe acts or unsafe conditions",Administrative,Mixed,0
+9,"Developing or completing the Work Plan of Action (PoA) and HIRADC for a contracting company to comprehensively accommodate the activity stages of N/D Swab Tools",Administrative,Mixed,0
+10,"Ensure pressure test complies with procedures",Administrative,Mixed,0
+11,"Ensure adequate business/operation strategies and plans are required to meet increasing operational needs",Administrative,Mixed,0
+11,"Evaluate the performance of well intervention and work over supervisors on contractor work at each stage of the project and ensure the availability of supervisory resources covering all contractor work areas",Administrative,Mixed,0
+11,"Reviewing inspection and/or assurance system on pre-drilling activities covering critical aspects of rig preparation and operation, including; level rig loading location, slope and soil bearing capacity according to manufacturer's provisions, and checked and approved by competent personnel",Administrative,Mixed,0
+12,"Ensure proper fall protection system in place",Administrative,People-dominant,0
+13,"Implement voltage detection using reliable methods and tools before installing personal grounding",Engineering,Mixed,1
+14,"Ensure proper fall protection system in place",Administrative,Mixed,0
+15,"Review and reinforcement of journey management and security protocols for personnel transportation",Administrative,People-dominant,0
+15,"Continuous coordination with local authorities and reassessment of route risk levels",Administrative,People-dominant,0
+15,"Strengthening of security awareness and emergency response preparedness",Administrative,People-dominant,0
+16,"Correct selection, maintenance, and pre-use verification of lifting equipment are essential, along with strict adherence to safe-work procedures to prevent dropped-object incidents",Administrative,Not allocated,0
+17,"Ensure adequate asset integrity program (Inspection, Maintenance and Repair)",Administrative,Process-dominant,0
+18,"The watertight door control mode was set to ‘automatic close' based on site specific operating guidelines",Engineering,Mixed,1
+18,"The automatic watertight doors provide a Major Accident Event barrier for compartment flooding, but potentially pose a risk to personnel",Engineering,Mixed,1
+18,"Familiarity with a known hazard, like a slow-moving watertight door, may create a false sense of safety and reduce perceived risk",Unclassified,Mixed,0
+18,"Continuous reinforcement of hazard awareness is essential",Administrative,Mixed,0
+18,"Encouraging teams to regularly discuss “what could go wrong”, including unlikely or weak signals, helps maintain a sharp awareness of risks",Administrative,Mixed,0
+18,"By promoting curiosity, psychological safety, and learning from everyday work, organizations can strengthen their ability to guide safe behaviours and support effective human performance",Unclassified,Mixed,0
+19,"Gaps in system operation, monitoring, and competency management",Administrative,People-dominant,0
+19,"This serves as an important reminder of the need for strong technical control and workforce awareness when operating steam systems",Administrative,People-dominant,0
+19,"This incident highlights the importance of ensuring all crew, especially new and existing personnel, are properly trained and aware of steam system risks such as steam hammering, and are competent in following approved operating procedures",Administrative,People-dominant,0
+19,"Critical equipment including control valves, steam traps, and piping must be maintained in proper working condition and operated in automatic mode where required to prevent condensate build-up and system damage",Engineering,People-dominant,1
+19,"Adequate temperature and pressure monitoring must be in place and closely observed so that early intervention can be taken during abnormal conditions",Administrative,People-dominant,0
+19,"Operating procedures must be regularly reviewed and updated to include steam hammering mitigation measures, and the Management of Change (MoC) process must be strengthened to ensure that any system modifications are properly assessed, documented, and reflected in as-built drawings",Engineering,People-dominant,1
+20,"Maintain the documentation workflow to ensure that project documents are reviewed by the classifier before full release by the Company and, specifically, in cases where there are supporting structures, that an additional review of the calculations is carried out by the Company",Administrative,Process-dominant,0
+21,"Owners or operators of cranes with similar configurations should verify - or take steps to ensure - that grating or barriers over or covering non-load-bearing windows or glass are present and secured in place",Engineering,Mixed,1
+21,"Such grating or barriers should not be removed without a necessary risk assessment and control of work process",Engineering,Mixed,1
+22,"Line of Fire hazards to be avoided by drilling crew",Unclassified,Mixed,0
+22,"Establish clear communication by drilling crew",Administrative,Mixed,0
+22,"Tasks shall not overlap with in critical operations",Unclassified,Mixed,0
+23,"Early warning signs for presence of potential energy must be recognized and acted upon including any unexpected reverse rotation, resistance during rig-down activities, or prolonged difficulty in breaking surface connections",Administrative,People-dominant,0
+23,"These indicators must trigger immediate hazard reassessment, work stoppage, and verification of string torque status before continuing operations",Administrative,People-dominant,0
+23,"Communication, role clarity, and well-defined responsibilities between contractors and company must be strengthened",Administrative,People-dominant,0
+23,"All parties must clearly understand who is authorized to perform each task, especially during high-risk activities such as acid",Unclassified,People-dominant,0
+23,"Job, rig-down and workflows must be governed by formal procedures rather than informal practices",Administrative,People-dominant,0
+24,"Requirement 5 of the Electrical Safe Work technical standard requiring people performing electrical work to have PPE in accordance with ASTM/ANSI, IEC was not being followed",PPE,Mixed,0
+25,"Workplace shall be designed in ergonomically safe manner considering human factors and minimizing the line of fire near heavy loads",Engineering,Mixed,1
+25,"Suitable temporary pipe supports shall be used considering the centre body of mass to secure loads",Unclassified,Mixed,0
+25,"The supports shall be equipped with stoppers suitable for all sizes",Unclassified,Mixed,0
+26,"The Importance of inspecting permanent platforms in any case to identify and mitigate potential hazards",Administrative,Process-dominant,0
+26,"Spreading awareness across all worksite and operational personnel regarding the permanent platform design standards and explain the importance of the placed clamps or any other fasting devices on the grating panels",Engineering,Process-dominant,1
+27,"Upgrade old manifolds pigging facilities to ensure safety while carrying out pigging operations",Engineering,Process-dominant,1
+27,"Ensure Safe Deferral process is implemented for the deferment of pipeline inspections",Administrative,Process-dominant,0
+27,"Track Inspection & Corrosion recommendations and prioritized based on risk",Administrative,Process-dominant,0
+27,"Ban the use of Generic Job Safety Analysis and consider it as a violation",Unclassified,Process-dominant,0
+27,"The use of e-Work Permit System shall be enforced at all times, unless authorized by HSE Team",Administrative,Process-dominant,0
+28,"Always intervene/stop any unsafe actions and report any unsafe observations promptly for timely corrective actions",Administrative,Mixed,0
+28,"Always conduct activities under valid PTW and ensure necessary precautionary measures are effectively implemented including clear communication of the job steps",Administrative,Mixed,0
+28,"Always verify the water pit as part of rig acceptance to ensure that all the safety requirements are provided by the Location Preparation Team including proper design of the Pit",Engineering,Mixed,1
+28,"Conduct regular emergency readiness exercises to deal with any emergency scenario in the water pit area including rescue from the water",Unclassified,Mixed,0
+29,"Implement furan analysis in the CT for all oil-filled transformers to increase reliability in terms of their service life",Unclassified,Process-dominant,0
+29,"Increase the frequency of predictive maintenance inspections",Administrative,Process-dominant,0
+29,"Perform daily predictive maintenance inspections on transformer and to develop a preventive maintenance and electrical testing program for the transformer (due to the scope of the fire)",Administrative,Process-dominant,0
+30,"Contractors must provide evidence of maintenance, inspection, testing, and certification for all machinery and equipment they will use, ensuring that tests comply with applicable regulations",Administrative,Process-dominant,0
+30,"Through a temporary management of change process, it must be confirmed that contractor equipment does not introduce additional risks",Administrative,Process-dominant,0
+30,"The valve design must comply with API-6D, and material certifications must meet NACE MR-0175 requirements for sour service",Engineering,Process-dominant,1
+30,"The procedure must also be updated to include the correct personnel positioning during valve opening and the actions to take in case of abnormal conditions",Administrative,Process-dominant,0
+31,"Incident was associated actions of third party",Unclassified,Not allocated,0
+32,"Pending Investigation",Unclassified,People-dominant,0
+33,"Failure to follow procedure",Administrative,People-dominant,0
+34,"Strict adherence to Red Zones: Personnel must strictly remain at their designated control posts during hoisting and tripping operations",Engineering,Process-dominant,1
+34,"Any unauthorized movement within the drilling rig area during active operations is strictly prohibited",Unclassified,Process-dominant,0
+34,"Exclusion Zone Enforcement: High-risk areas where loads are being moved must be physically barricaded and marked with visible warning signs",Engineering,Process-dominant,1
+34,"Fencing materials must meet safety standards to prevent non-essential personnel from entering the ""Line of Fire""",Engineering,Process-dominant,1
+34,"Pre-Operation Equipment Verification: Before starting casing or liner running, supervisors and drillers must conduct a thorough inspection of the hoisting equipment, including elevators, to ensure all locking mechanisms are fully functional",Engineering,Process-dominant,1
+34,"Effective Internal Oversight: Formal safety briefings (Toolbox Talks) are insufficient if not supported by active field supervision",Administrative,Process-dominant,0
+34,"Employers must strengthen internal controls to ensure workers follow safety instructions in real-time",Administrative,Process-dominant,0
+35,"Operational Oversight and Supervision: High-risk activities must never be conducted without the continuous presence and active supervision of a designated line supervisor",Engineering,Mixed,1
+35,"Supervisors must prioritize safety oversight over secondary tasks; leaving a high-risk site unattended creates a critical vulnerability",Administrative,Mixed,0
+35,"Risk Assessment and ""Stop Work Authority"": A formal risk assessment must be documented and registered before starting any maintenance or dismantling work",Administrative,Mixed,0
+35,"Personnel must be empowered and trained to exercise ""Stop Work Authority"" the moment a task deviates from the plan (e.g., equipment jamming) to perform a dynamic risk reassessment",Administrative,Mixed,0
+35,"No work should commence or continue if safety measures are not fully organized or if the situation changes unexpectedly",Unclassified,Mixed,0
+35,"Technical Documentation and Procedures: Technological regulations must include detailed, step-by-step instructions for specific hazardous tasks, such as burner dismantling, including approved slinging points and methods",Administrative,Mixed,0
+35,"All technical procedures should be reviewed to ensure they cover the full lifecycle of the task: setup, execution, and emergency contingencies",Administrative,Mixed,0
+35,"Competence and Training: Training programs must go beyond general safety and focus on specific, high-risk operational tasks to ensure workers are fully prepared for the technical challenges they may face",Administrative,Mixed,0
+35,"Regular safety briefings should reinforce the dangers of using equipment (like burners or piping) as physical supports or climbing aids",Engineering,Mixed,1
+35,"Permit-to-Work (PTW) System: The PTW system must be strictly enforced and potentially digitized to ensure all safety barriers are verified and documented by responsible parties before work begins",Engineering,Mixed,1
+36,"Maintenance Boundaries: Field personnel (drillers) should not perform mechanical repairs or troubleshooting on heavy machinery unless specifically trained and authorized",Engineering,Mixed,1
+36,"Communication Protocol: Clear ""Start-up"" protocols must be established; an engine should never be started while personnel are in the ""Line of Fire"" or under the chassis",Administrative,Mixed,0
+36,"LOTO (Lockout/Tagout): Any work performed under a vehicle requires the engine to be off, keys removed, and wheels chocked",Unclassified,Mixed,0
+37,"Journey management is mandatory: No personnel movement between sites should occur without a documented journey management plan and a company-authorized vehicle",Administrative,Mixed,0
+37,"Zero tolerance for private vehicles: Using private or subcontractor-owned ""personal"" vehicles for work-related transit must be strictly prohibited and monitored at security checkpoints",Administrative,Mixed,0
+37,"Verification of subcontractors: Business units must verify that IEs and small subcontractors comply with HSE standards, including driver licensing and vehicle safety, before they are granted site access",Administrative,Mixed,0
+37,"Communication protocols: Employees must be re-educated on the ""Stop Work Authority"" and the requirement to wait for official transport rather than taking unauthorized rides",Administrative,Mixed,0
+38,"All lifting operations must be supported by a documented risk assessment and an approved lifting plan prior to commencement of work",Administrative,Mixed,0
+38,"Workers involved in lifting activities shall be briefed on the Safe Lifting Operations Procedure, with training provided and competency verified",Administrative,Mixed,0
+38,"Effective supervision must be ensured by designated responsible persons to confirm compliance with occupational health and safety requirements",Engineering,Mixed,1
+38,"Only competent and authorized signallers shall be assigned to control and manage crane and lifting operations",Administrative,Mixed,0
+38,"Hazards and risks associated with lifting activities must be clearly identified, communicated, and mitigated before work begins",Administrative,Mixed,0
+38,"Personnel assigned to lifting operations must possess the appropriate competence and authorization for their respective roles",Administrative,Mixed,0
+38,"A responsible person shall be formally appointed for each lifting operation, with roles and responsibilities clearly defined and communicated",Administrative,Mixed,0
+38,"A supervision and monitoring system shall be implemented and maintained to ensure lifting activities are carried out in accordance with approved procedures and plans",Administrative,Mixed,0
+39,"While Contractor HSSE Management processes are in place and HSSE risks are generally identified as high, inconsistent specification, documentation, and assurance of transport and driver safety requirements - particularly for personnel transportation - can lead to gaps in effective risk mitigation",Administrative,People-dominant,0
+39,"Clear, consistent contract requirements, robust contractor and subcontractor transport safety capability assessments, aligned HSSE Plans, and disciplined assurance with tracked actions to closure are essential to ensure driver safety risks are adequately managed throughout the contract lifecycle",Administrative,People-dominant,0
+39,"Transport and driver safety risks were inconsistently identified, embedded, or assured within contractor scopes - particularly in multi-mode contracts - leading to gaps in critical controls such as seatbelt use, fatigue management, and safety technology deployment",Administrative,People-dominant,0
+39,"Clear scope ownership and active contract holder engagement, as seen in road-transport-focused contracts, are essential to ensure consistent enforcement of legal requirements, driver readiness, and effective use of technology-enabled controls across all transport activities",Administrative,People-dominant,0
+39,"Emergency response arrangements were not sufficiently adapted for road transport and commuting scenarios, with plans, training, and exercises primarily focused on site-based emergencies",Administrative,People-dominant,0
+39,"The absence of joint planning with contractors, limited consideration of regional infrastructure and communication constraints, unclear offsite roles and responsibilities, and poorly defined notification and activation protocols reduced preparedness and effectiveness for offsite incidents",Administrative,People-dominant,0
+39,"Emergency response planning must explicitly address offsite transport risks and be jointly assured with contractors to ensure timely, coordinated, and effective response",Administrative,People-dominant,0
+40,"Incident currently under investigation",Unclassified,Not allocated,0

@@ -24,7 +24,8 @@ IOGP reports already sort every causal factor into **PEOPLE (ACTS)** and **PROCE
 4. **Visualise**: word clouds, top words, fatalities by cause and activity, a cause × activity heatmap, a `geobubble` map, and onshore vs offshore by region.
 5. **Classify by keyword**: rule-based cause classification, compared with IOGP's own CAUSE field using `confusionchart`.
 6. **People vs Process**: count factor entries and label each incident People-dominant, Process-dominant, Mixed or Not allocated.
-7. **Export**: incident and causal factor tables as CSV, plus all figures.
+7. **Remedy vs diagnosis** (advanced track): corrective actions on the hierarchy of controls, compared by attribution with an effect size.
+8. **Export**: incident and causal factor tables as CSV, plus all figures.
 
 ## Key findings (2025 data)
 
@@ -54,6 +55,27 @@ The same event is recorded on both sides: the worker stood in the line of fire *
 
 ![Top causal factors](results/09_top_causal_factors.png)
 
+## Advanced track: does the remedy match the diagnosis?
+
+The **corrective actions** field is free text with no coding. The script splits it into single statements (127 in 2025) and places each one on the **NIOSH hierarchy of controls**, from strongest to weakest: elimination, substitution, engineering, administrative, PPE. Then it tests whether incidents blamed mainly on **people** receive weaker remedies than incidents blamed on **process**.
+
+![Remedies by attribution](results/10_remedy_hierarchy_by_attribution.png)
+
+| Finding (2025 data) | |
+|---|---|
+| Administrative remedies (procedures, training, supervision) | **75%** of classified statements |
+| Engineering controls | 24% |
+| Elimination or substitution (the two strongest tiers) | **0** |
+| Mean share of engineering-or-better controls: People-dominant incidents | **19%** (5 of 7 got none at all) |
+| Same, Process-dominant / Mixed incidents | 27% / 30% |
+| Effect size (rank-biserial, Process vs People) | r ≈ 0.2 (small), permutation p ≈ 0.66 |
+
+**The industry's response is overwhelmingly administrative.** Not one 2025 fatality led to a recommendation to eliminate or substitute the hazard. Incidents blamed on workers received the fewest engineering fixes, which fits the concern that "human error" findings lead to training rather than design changes. But with only 7 and 11 incidents the difference is **not statistically significant**, so it is a hypothesis for multi-year data, not a conclusion.
+
+![Hard controls per incident](results/11_hard_controls_per_incident.png)
+
+Every statement and its assigned tier is saved in `results/corrective_actions_hierarchy.csv`, so the keyword coding can be audited by hand.
+
 ## How confident are these conclusions?
 
 - One year and 40 incidents is a small sample. A single multi-fatality event moves the percentages a lot.
@@ -75,7 +97,7 @@ The figures and CSV files are saved to `results/`. To produce the Live Script re
 - [ ] Parse earlier years (2015–2024) and track whether the People/Process balance has shifted
 - [ ] Topic modelling (`fitlda`) and BERT embeddings to find near-duplicate incidents
 - [ ] Supervised model (`fitcecoc`) to predict attribution from the narrative alone
-- [ ] Classify corrective actions onto the hierarchy of controls
+- [x] Classify corrective actions onto the hierarchy of controls
 
 ## Author
 

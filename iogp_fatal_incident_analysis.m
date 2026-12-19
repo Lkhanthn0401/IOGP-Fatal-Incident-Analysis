@@ -300,6 +300,90 @@ writetable(T, fullfile(outDir, "iogp_2025_fatal_incidents.csv"));
 writetable(F, fullfile(outDir, "iogp_2025_causal_factors.csv"));
 fprintf("\nSaved tables and figures to ""%s""\n", outDir);
 
+%% 9. Advanced track: does the remedy match the diagnosis?
+% The CORRECTIVE ACTIONS field is free text with no coding. Each action is split
+% into single statements and placed on the NIOSH hierarchy of controls, from
+% strongest to weakest: Elimination > Substitution > Engineering >
+% Administrative > PPE. A statement naming several controls is credited with
+% the strongest one named (PPE is checked before Administrative so that
+% "ensure harnesses are worn" counts as PPE). Statements that name no control
+% (e.g. "Pending investigation") are left unclassified.
+%
+% Question: do incidents attributed mainly to PEOPLE (ACTS) receive weaker,
+% administrative remedies than incidents attributed to PROCESS (CONDITIONS)?
+
+tierNames = ["Elimination","Substitution","Engineering","PPE","Administrative"];
+A = actionStatements(T);                         % one row per statement
+A.Tier = categorical(controlTier(A.Statement), [tierNames "Unclassified"]);
+A.Attribution = T.Attribution(A.IncidentID);
+A.Hard = ismember(string(A.Tier), ["Elimination","Substitution","Engineering"]);
+cls = A(A.Tier ~= "Unclassified", :);
+writetable(A, fullfile(outDir, "corrective_actions_hierarchy.csv"));
+
+nStat = height(A); nCls = height(cls);
+fprintf("\n%d action statements, %d classified onto the hierarchy of controls\n", nStat, nCls);
+disp(groupcounts(cls, "Tier"));
+
+% Share of each control tier by attribution class
+attrUsed = ["People-dominant","Mixed","Process-dominant"];
+P = zeros(numel(attrUsed), numel(tierNames));
+for i = 1:numel(attrUsed)
+    sub = cls(cls.Attribution == attrUsed(i), :);
+    for j = 1:numel(tierNames)
+        P(i,j) = 100 * mean(sub.Tier == tierNames(j));
+    end
+end
+fig = figure("Color","w","Position",[100 100 900 420]);
+colororder(fig, [0.10 0.45 0.20; 0.40 0.70 0.30; 0.00 0.45 0.74; 0.85 0.33 0.10; 0.75 0.75 0.75]);
+barh(categorical(attrUsed, attrUsed), P, "stacked");
+xlabel("% of corrective-action statements"); xlim([0 100]); grid on;
+legend(tierNames, "Location","southoutside", "Orientation","horizontal");
+title("Corrective actions on the hierarchy of controls, by attribution");
+saveFig(fig, outDir, "10_remedy_hierarchy_by_attribution");
+say("FIG 10: %.0f%% of all corrective actions are administrative (procedures, training, " + ...
+    "supervision) and %.0f%% are engineering controls; %d are elimination or substitution, " + ...
+    "the two strongest tiers.", 100*mean(cls.Tier == "Administrative"), ...
+    100*mean(cls.Tier == "Engineering"), sum(ismember(string(cls.Tier), ["Elimination","Substitution"])));
+
+% Incident level: share of "hard" controls (elimination, substitution, engineering)
+[g, ids] = findgroups(cls.IncidentID);
+hardShare = splitapply(@mean, double(cls.Hard), g);
+incAttr = T.Attribution(ids);
+people  = hardShare(incAttr == "People-dominant");
+process = hardShare(incAttr == "Process-dominant");
+mixed   = hardShare(incAttr == "Mixed");
+
+% Effect size: rank-biserial correlation (Mann-Whitney), permutation p-value
+[rb, pPerm] = rankBiserial(process, people, 20000);
+fprintf("Mean share of hard controls: People-dominant %.0f%% (n=%d), Mixed %.0f%% (n=%d), " + ...
+        "Process-dominant %.0f%% (n=%d)\n", 100*mean(people), numel(people), 100*mean(mixed), ...
+        numel(mixed), 100*mean(process), numel(process));
+fprintf("Rank-biserial effect size (Process vs People) = %.2f, permutation p = %.2f\n", rb, pPerm);
+
+fig = figure("Color","w","Position",[100 100 800 420]);
+grp = [repmat("People-dominant", numel(people), 1); repmat("Mixed", numel(mixed), 1); ...
+       repmat("Process-dominant", numel(process), 1)];
+swarmchart(categorical(grp, attrUsed), 100*[people; mixed; process], 60, "filled", "MarkerFaceAlpha", 0.7);
+hold on;
+plot(categorical(attrUsed, attrUsed), 100*[mean(people) mean(mixed) mean(process)], "k_", "MarkerSize", 40, "LineWidth", 2);
+ylabel("% of an incident's actions that are hard controls"); ylim([-5 105]); grid on;
+title(sprintf("Hard (engineering or better) controls per incident · effect size r = %.2f, p = %.2f", rb, pPerm));
+saveFig(fig, outDir, "11_hard_controls_per_incident");
+say("FIG 11: Incidents blamed mainly on people received the fewest hard controls " + ...
+    "(mean %.0f%%, and %d of %d got none at all) versus %.0f%% for process-dominant incidents. " + ...
+    "The direction supports the hypothesis, but the effect is small (r = %.2f) and not " + ...
+    "statistically significant (p = %.2f) with only %d and %d incidents.", ...
+    100*mean(people), sum(people == 0), numel(people), 100*mean(process), rb, pPerm, ...
+    numel(people), numel(process));
+
+% Limits of this analysis
+% * Keyword rules place statements on the hierarchy; corrective_actions_hierarchy.csv
+%   lists every statement and its tier so the coding can be audited by hand.
+% * Some statements are lessons rather than actions ("supervisory lapses lead
+%   to unsafe work practices"); they are coded by the control they point to.
+% * Actions within one incident are not independent, so the test is done per
+%   incident, which leaves a small sample. More years of reports are needed.
+
 %% ===================== Local functions =====================
 
 function [T, F] = parseIOGPReport(txt)
@@ -493,6 +577,60 @@ function [lat, lon] = countryCoords(country)
         k = find(names == string(country(i)), 1);
         if ~isempty(k); lat(i) = ll(k,1); lon(i) = ll(k,2); end
     end
+end
+
+function A = actionStatements(T)
+% Split each incident's corrective actions into single statements.
+    ids = []; st = strings(0, 1);
+    for i = 1:height(T)
+        t = regexprep(char(T.Actions(i)), '\s+', ' ');
+        t = strrep(t, char(8226), '|');                          % bullet points
+        t = regexprep(t, '(^|\s)\d{1,2}\.\s+(?=[A-Z])', '$1|');  % numbered lists
+        parts = regexp(t, '\||(?<=[.;])\s+(?=[A-Z])', 'split');
+        parts = regexprep(string(parts), '^[\s.;]+|[\s.;]+$', '');
+        parts = parts(strlength(parts) > 15);
+        ids = [ids; repmat(T.ID(i), numel(parts), 1)];            %#ok<AGROW>
+        st = [st; parts(:)];                                     %#ok<AGROW>
+    end
+    A = table(ids, st, 'VariableNames', {'IncidentID', 'Statement'});
+end
+
+function tier = controlTier(statements)
+% Strongest control named in each statement (NIOSH hierarchy of controls).
+    rules = {
+        "Elimination",    'eliminat|remove the need|no longer (be )?(required|used|performed|permitted)|discontinu|avoid the need|do away with'
+        "Substitution",   'substitut|replac\w* (\w+ ){0,3}with|switch(ed)? to|remotely operated|remote(ly)? (operat|control)|alternative (method|equipment|tool)'
+        "Engineering",    'install|guard|interlock|barrier|barricad|fenc|redesign|design|modif|engineer|retrofit|upgrad|sensor|alarm|camera|automat|cage|anchor point|grating|locking|mechanical|physical|isolat|relief valve|shield|lighting|handrail|non.?slip'
+        "PPE",            '\<ppe\>|personal protective|harness|helmet|hard hat|gloves|life ?jacket|life vest|goggles|respirator|\<fpd\>|fall protection device|safety glasses|lanyard'
+        "Administrative", 'procedure|training|train|awareness|permit|supervis|communicat|toolbox|brief|competen|audit|polic|risk assessment|\<jsa\>|\<jha\>|inspect|enforc|reinforc|lesson|standard|verif|adher|complian|ensure|culture|monitor|plan|review|sign|instruct|rule|zone|oversight|report|assess|check|manag|intervention|discipline|stop work|coach|mentor'
+        };
+    s = lower(statements);
+    tier = repmat("Unclassified", numel(s), 1);
+    for i = 1:numel(s)
+        for r = 1:size(rules, 1)
+            if ~isempty(regexp(s(i), rules{r, 2}, 'once'))
+                tier(i) = rules{r, 1};
+                break;
+            end
+        end
+    end
+end
+
+function [r, p] = rankBiserial(x, y, nPerm)
+% Rank-biserial correlation r = P(x > y) - P(x < y), with a permutation test
+% on the difference in means (two-sided). Base MATLAB only.
+    x = x(:); y = y(:);
+    gt = sum(x > y', 'all'); lt = sum(x < y', 'all');
+    r = (gt - lt) / (numel(x) * numel(y));
+    obs = abs(mean(x) - mean(y));
+    pooled = [x; y]; nx = numel(x);
+    s = RandStream('mt19937ar', 'Seed', 1);
+    hits = 0;
+    for k = 1:nPerm
+        z = pooled(randperm(s, numel(pooled)));
+        hits = hits + (abs(mean(z(1:nx)) - mean(z(nx+1:end))) >= obs - 1e-12);
+    end
+    p = hits / nPerm;
 end
 
 function say(fmt, varargin)
