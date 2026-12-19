@@ -67,7 +67,7 @@ end
 T.CauseShort    = shortCause(T.Cause);
 T.ActivityShort = shortActivity(T.Activity);
 
-disp(head(T(:, ["Date","Region","Location","Country","Deaths","CauseShort","ActivityShort","PrimaryRule"]), 10));
+disp(head(T(:, ["Date","Country","Location","Deaths","CauseShort","ActivityShort"]), 10));
 
 %% 3. Clean the narrative text
 % Lowercase, remove numbers, stop words and punctuation, lemmatise, drop
@@ -96,7 +96,7 @@ topW = topkwords(bag, 15);
 barh(categorical(topW.Word, flip(topW.Word)), topW.Count);
 xlabel("Occurrences"); title("Top 15 words"); grid on;
 saveFig(fig, outDir, "01_wordcloud_topwords");
-fprintf("\nFIG 1: The most frequent words are ""%s"", ""%s"" and ""%s"". The narratives describe " + ...
+say("FIG 1: The most frequent words are ""%s"", ""%s"" and ""%s"". The narratives describe " + ...
         "equipment, places and the emergency response far more than why the worker was exposed.\n", ...
         topW.Word(1), topW.Word(2), topW.Word(3));
 
@@ -106,15 +106,13 @@ causeCounts = groupcounts(T, "CauseShort");
 causeCounts = sortrows(causeCounts, "GroupCount", "descend");
 topCauses = causeCounts.CauseShort(1:4);
 fig = figure("Color","w","Position",[100 100 1100 750]);
-tl = tiledlayout(fig, 2, 2, "TileSpacing","compact");
 for k = 1:4
     idx = T.CauseShort == topCauses(k);
-    wc = wordcloud(tl, docs(idx));
-    wc.Layout.Tile = k;
-    wc.Title = sprintf("%s (%d incidents)", topCauses(k), sum(idx));
+    subplot(2, 2, k);
+    wordcloud(docs(idx), "Title", sprintf("%s (%d incidents)", topCauses(k), sum(idx)));
 end
 saveFig(fig, outDir, "02_wordclouds_by_cause");
-fprintf("FIG 2: Each cause has its own vocabulary (e.g. pipe/elevator for dropped objects, " + ...
+say("FIG 2: Each cause has its own vocabulary (e.g. pipe/elevator for dropped objects, " + ...
         "line/vehicle for struck by), which is what makes keyword classification possible.\n");
 
 %% 4c. Fatalities by cause and by activity (sorted)
@@ -133,7 +131,7 @@ nexttile(tl);
 barh(categorical(byAct.ActivityShort, byAct.ActivityShort), byAct.sum_Deaths);
 xlabel("Fatalities"); title("Fatalities by activity"); grid on;
 saveFig(fig, outDir, "03_fatalities_by_cause_activity");
-fprintf("FIG 3: ""%s"" (%d deaths) is the deadliest cause and ""%s"" (%d deaths) the deadliest activity.\n", ...
+say("FIG 3: ""%s"" (%d deaths) is the deadliest cause and ""%s"" (%d deaths) the deadliest activity.\n", ...
         byCause.CauseShort(end), byCause.sum_Deaths(end), byAct.ActivityShort(end), byAct.sum_Deaths(end));
 
 %% 4d. Heatmap: cause against activity
@@ -147,7 +145,7 @@ h.MissingDataColor = [1 1 1]; h.Colormap = parula;
 saveFig(fig, outDir, "04_heatmap_cause_activity");
 [~, iMax] = max(h.ColorDisplayData(:));
 [r, c] = ind2sub(size(h.ColorDisplayData), iMax);
-fprintf("FIG 4: The largest single cell is ""%s"" during ""%s"" (%d deaths); " + ...
+say("FIG 4: The largest single cell is ""%s"" during ""%s"" (%d deaths); " + ...
         "most cells are empty, so each cause is tied to a few activities.\n", ...
         h.YDisplayData{r}, h.XDisplayData{c}, h.ColorDisplayData(r,c));
 
@@ -167,7 +165,7 @@ gb = geobubble(fig, G, "Lat", "Lon", "SizeVariable", "Deaths");
 gb.Title = "2025 fatalities by country"; gb.SizeLegendTitle = "Fatalities";
 saveFig(fig, outDir, "05_map_by_country");
 G = sortrows(G, "Deaths", "descend");
-fprintf("FIG 5: Fatalities were spread over %d countries; %s (%d) and %s (%d) had the most.\n", ...
+say("FIG 5: Fatalities were spread over %d countries; %s (%d) and %s (%d) had the most.\n", ...
         height(G), G.Country(1), G.Deaths(1), G.Country(2), G.Deaths(2));
 
 %% 4f. Onshore vs offshore by region (stacked)
@@ -185,7 +183,7 @@ barh(categorical(regions, regions), M, "stacked");
 legend(locs, "Location","southeast"); xlabel("Fatalities"); grid on;
 title("Fatalities by region: onshore vs offshore");
 saveFig(fig, outDir, "06_region_onshore_offshore");
-fprintf("FIG 6: %d of %d deaths (%.0f%%) were onshore.\n", sum(M(:,1)), sum(M(:)), 100*sum(M(:,1))/sum(M(:)));
+say("FIG 6: %d of %d deaths (%.0f%%) were onshore.\n", sum(M(:,1)), sum(M(:)), 100*sum(M(:,1))/sum(M(:)));
 
 %% 5. Classify by keyword and measure how well it works
 % Each narrative is assigned a cause by the first matching keyword rule
@@ -223,7 +221,7 @@ W = table(wrong1, T.CauseShort(wrong1), shortCause(pred1(wrong1)), shortCause(pr
     'VariableNames', {'Incident','IOGP_Cause','Predicted_v1','Predicted_v2'});
 disp(W);
 writetable(W, fullfile(outDir, "keyword_misclassified.csv"));
-fprintf(['FIG 7: Most errors come from words with two meanings: "line of fire" is safety jargon, ' ...
+say(['FIG 7: Most errors come from words with two meanings: "line of fire" is safety jargon, ' ...
          '"ignition key" is a vehicle part and "overboard line" is a pipe, yet all three triggered ' ...
          'the fire or drowning rules. Some errors are not the rules'' fault: two road-vehicle ' ...
          'collisions are coded "Struck by" in one record and "Caught in" in another, so no keyword ' ...
@@ -248,9 +246,9 @@ fprintf("%d incidents have no causal factors allocated; %d have corrective actio
         sum(T.Attribution == "Not allocated"), sum(T.Pending));
 
 % Split by cause and by activity
-fig = figure("Color","w","Position",[100 100 1300 500]);
+fig = figure("Color","w","Position",[100 100 900 900]);
 colororder(fig, [0.85 0.33 0.10; 0.93 0.69 0.13; 0.00 0.45 0.74; 0.6 0.6 0.6]);
-tl = tiledlayout(fig, 1, 2, "TileSpacing","compact");
+tl = tiledlayout(fig, 2, 1, "TileSpacing","compact");
 nexttile(tl);
 [cats, C] = crossCount(T.CauseShort, T.Attribution, attrCats);
 barh(categorical(cats, cats), C, "stacked"); xlabel("Incidents"); title("Attribution by cause"); grid on;
@@ -258,12 +256,12 @@ nexttile(tl);
 [cats, C] = crossCount(T.ActivityShort, T.Attribution, attrCats);
 barh(categorical(cats, cats), C, "stacked"); xlabel("Incidents"); title("Attribution by activity"); grid on;
 lg = legend(attrCats); lg.Layout.Tile = "south"; lg.Orientation = "horizontal";
-saveFig(fig, outDir, "08_attribution_by_cause_activity");
+showSaved(fig, outDir, "08_attribution_by_cause_activity");   % Live Editor squeezes this chart, so show the saved PNG
 
 % Most frequent factor on each side
 sides = ["People","Process"];
-fig = figure("Color","w","Position",[100 100 1300 450]);
-tl = tiledlayout(fig, 1, 2, "TileSpacing","compact");
+fig = figure("Color","w","Position",[100 100 900 800]);
+tl = tiledlayout(fig, 2, 1, "TileSpacing","compact");
 for s = 1:2
     Fs = F(F.Side == sides(s), :);
     gc = sortrows(groupcounts(Fs, "Factor"), "GroupCount", "descend");
@@ -271,6 +269,8 @@ for s = 1:2
     gc = flipud(gc);
     labels = extractAfter(gc.Factor, ": ");              % drop the category prefix
     labels(ismissing(labels)) = gc.Factor(ismissing(labels));
+    tooLong = strlength(labels) > 45;
+    labels(tooLong) = extractBefore(labels(tooLong), 43) + "...";
     labels = matlab.lang.makeUniqueStrings(labels);
     nexttile(tl);
     barh(categorical(labels, labels), gc.GroupCount);
@@ -278,8 +278,8 @@ for s = 1:2
     title(sprintf("Top %s factors", upper(sides(s))));
     fprintf("Most frequent %s factor: %s (%d entries)\n", upper(sides(s)), gc.Factor(end), gc.GroupCount(end));
 end
-saveFig(fig, outDir, "09_top_causal_factors");
-fprintf(['FIG 8-9: Most incidents are Mixed, and the two most common factors mirror each other: ' ...
+showSaved(fig, outDir, "09_top_causal_factors");   % Live Editor squeezes this chart, so show the saved PNG
+say(['FIG 8-9: Most incidents are Mixed, and the two most common factors mirror each other: ' ...
          'the worker was "in the line of fire" (PEOPLE) because the hazard was not identified in the ' ...
          'risk assessment (PROCESS). The same event is recorded on both sides of the ledger.\n']);
 
@@ -493,6 +493,25 @@ function [lat, lon] = countryCoords(country)
         k = find(names == string(country(i)), 1);
         if ~isempty(k); lat(i) = ll(k,1); lon(i) = ll(k,2); end
     end
+end
+
+function say(fmt, varargin)
+% Print a takeaway sentence, wrapped so it fits on the exported page
+    s = strtrim(sprintf(fmt, varargin{:}));
+    s = regexprep(s, '(.{1,85})(\s+|$)', '$1\n');
+    fprintf('\n%s', s);
+end
+
+function showSaved(fig, outDir, name)
+% Save the chart at full size, then display the saved image instead of the
+% live figure (the Live Editor shrinks figures with long axis labels)
+    saveFig(fig, outDir, name);
+    close(fig);
+    img = imread(fullfile(outDir, name + ".png"));
+    f = figure("Color", "w", "Position", [100 100 size(img,2)/1.5 size(img,1)/1.5]);
+    ax = axes(f, "Position", [0 0 1 1]);
+    image(ax, img);
+    axis(ax, "image", "off");
 end
 
 function saveFig(fig, outDir, name)
